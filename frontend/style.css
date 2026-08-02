@@ -1,0 +1,426 @@
+:root {
+    --bg: #eafaf1;
+    --text: #234d20;
+    --nav-bg: #2e7d32;
+    --nav-hover: #388e3c;
+    --card-bg: #fff;
+    --shadow: #b2dfdb;
+    --accent: #388e3c;
+    --btn-bg: #43a047;
+    --btn-hover: #2e7d32;
+    --theory-bg: #f1f8e9;
+    --theory-border: #c8e6c9;
+    --input-border: #b2dfdb;
+    --result-color: #2e7d32;
+}
+
+body.dark {
+    --bg: #10201a;
+    --text: #d7f5df;
+    --nav-bg: #14331f;
+    --nav-hover: #1e4a2c;
+    --card-bg: #17281f;
+    --shadow: #05130c;
+    --accent: #6fcf8f;
+    --btn-bg: #2e7d32;
+    --btn-hover: #43a047;
+    --theory-bg: #16281c;
+    --theory-border: #24462f;
+    --input-border: #2c4b39;
+    --result-color: #7ee29a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+nav {
+    background: var(--nav-bg);
+    color: #fff;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav h1 {
+    margin: 0 20px;
+    font-size: 2em;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    margin: 0 6px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+nav ul li a:hover {
+    background: var(--nav-hover);
+}
+
+#coin-display {
+    margin-right: 20px;
+    font-size: 1.1em;
+    color: #fff;
+}
+
+#theme-toggle {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    margin-top: 0;
+    margin-right: 10px;
+    padding: 4px 10px;
+}
+
+#theme-toggle:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.page {
+    display: none;
+    padding: 30px 10vw;
+    min-height: 70vh;
+}
+
+.page.active {
+    display: block;
+}
+
+.course-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.course-card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px var(--shadow);
+    padding: 20px;
+    width: 270px;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.course-card h3 {
+    margin-top: 0;
+    color: var(--accent);
+}
+
+button, .btn {
+    background: var(--btn-bg);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 18px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+
+button:hover, .btn:hover {
+    background: var(--btn-hover);
+}
+
+.hero-img {
+    width: 320px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 2px 10px var(--shadow);
+}
+
+.theory-content {
+    background: var(--theory-bg);
+    border: 1px solid var(--theory-border);
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 18px;
+    display: none;
+}
+
+.theory-content.active {
+    display: block;
+}
+
+.question {
+    margin-bottom: 18px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 1px 4px var(--shadow);
+}
+
+#quiz-result, #test-result, #contact-result, #login-result, #signup-result {
+    margin-top: 18px;
+    font-weight: bold;
+    color: var(--result-color);
+}
+
+.video-list {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.form-box {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px var(--shadow);
+    padding: 30px 20px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.form-box input, .form-box textarea, .form-box select {
+    width: 90%;
+    padding: 8px;
+    margin: 8px 0 16px 0;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    font-size: 1em;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.form-box label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.profile-box {
+    background: var(--theory-bg);
+    border: 1px solid var(--theory-border);
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 18px;
+    width: 90%;
+    max-width: 350px;
+}
+
+.badge-pill {
+    display: inline-block;
+    background: var(--card-bg);
+    border: 1px solid var(--theory-border);
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin: 4px;
+    font-size: 0.95em;
+}
+
+.progress-bar-track {
+    width: 100%;
+    background: var(--theory-border);
+    border-radius: 10px;
+    height: 16px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--btn-bg);
+    text-align: right;
+    color: #fff;
+    font-size: 0.75em;
+    line-height: 16px;
+    padding-right: 6px;
+    transition: width 0.4s ease;
+    white-space: nowrap;
+}
+
+.game-section {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px var(--shadow);
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+#game-area, #recycle-game-area, #water-game-area {
+    min-height: 60px;
+    margin: 10px 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--shadow);
+    margin: 30px 0;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.brand {
+    font-size: 1.5em;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+    box-shadow: 0 2px 8px var(--shadow);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table.data-table th, table.data-table td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--theory-border);
+}
+
+table.data-table th {
+    background: var(--nav-bg);
+    color: #fff;
+}
+
+table.data-table tr:hover {
+    background: var(--theory-bg);
+}
+
+.stat-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    box-shadow: 0 2px 8px var(--shadow);
+    border-radius: 10px;
+    padding: 18px 26px;
+    min-width: 140px;
+    text-align: center;
+}
+
+.stat-card .stat-number {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.stat-card .stat-label {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.rank-1 { color: #d4af37; font-weight: bold; }
+.rank-2 { color: #a8a8a8; font-weight: bold; }
+.rank-3 { color: #cd7f32; font-weight: bold; }
+
+.admin-only { display: none; }
+body.is-admin .admin-only { display: inline; }
+
+.action-link {
+    color: #c0392b;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Add to style.css for neat quiz choices */
+.quiz-choices {
+    padding: 10px 12px;
+    background: var(--theory-bg);
+    border-radius: 8px;
+    margin-top: 8px;
+    border: 1px solid var(--theory-border);
+}
+.quiz-choices label {
+    display: block;
+    padding: 6px 0;
+    cursor: pointer;
+    font-size: 1em;
+}
+.quiz-choices input[type="radio"] {
+    margin-right: 10px;
+}
+
+@media (max-width: 700px) {
+    .nav-links {
+        flex-direction: column;
+        background: var(--nav-hover);
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100vw;
+        display: none;
+    }
+    nav:hover .nav-links, nav:focus-within .nav-links {
+        display: flex;
+    }
+}
+
+@media (max-width: 900px) {
+    .course-list {
+        flex-direction: column;
+        align-items: center;
+    }
+    .video-list {
+        flex-direction: column;
+        align-items: center;
+    }
+    .hero-img {
+        width: 90vw;
+    }
+    .page {
+        padding: 20px 2vw;
+    }
+    table.data-table {
+        font-size: 0.85em;
+    }
+}
